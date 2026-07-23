@@ -170,6 +170,13 @@ describe('defaultOCRMimeTypes', () => {
   ])('matches ODF type for OCR: %s', (mimeType) => {
     expect(checkOCRType(mimeType)).toBe(true);
   });
+
+  it.each([
+    'application/msword', // legacy .doc — real MIME; regression guard, was previously excluded
+    'application/vnd.ms-powerpoint', // legacy .ppt
+  ])('matches legacy Office type for OCR: %s', (mimeType) => {
+    expect(checkOCRType(mimeType)).toBe(true);
+  });
 });
 
 describe('supportedMimeTypes', () => {

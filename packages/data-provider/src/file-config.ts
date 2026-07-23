@@ -205,7 +205,10 @@ export const defaultOCRMimeTypes = [
   excelMimeTypes,
   /^application\/pdf$/,
   /^application\/vnd\.openxmlformats-officedocument\.(wordprocessingml\.document|presentationml\.presentation)$/,
-  /^application\/vnd\.ms-(word|powerpoint)$/,
+  // `application/msword` is the real legacy .doc MIME (see bedrockDocumentFormats / mimeTypesMap
+  // / inferMimeType). `application/vnd.ms-word` is non-standard and never matches a real upload,
+  // so .doc files were silently excluded from OCR. Add msword; keep the others unchanged.
+  /^application\/(msword|vnd\.ms-(word|powerpoint))$/,
   /^application\/epub\+zip$/,
   /^application\/vnd\.oasis\.opendocument\.(text|spreadsheet|presentation|graphics)$/,
 ];
